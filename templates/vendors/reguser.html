@@ -1,0 +1,23 @@
+{% extends 'vendors/base.html' %}
+{% load crispy_forms_tags %}
+{% load static %}
+{% block content %}
+
+<div class="container">
+    <div class="jumbotron">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col md-6">
+                    <h3>User Details</h3>
+                    {{ user_form|crispy }}
+                 </div>
+                    <br><br>
+                    <button type="submit" name="user_submit" class="btn btn-success">Register User</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
